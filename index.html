@@ -171,6 +171,7 @@ function showPharmacies(){
     <span class="badge">❤️ بتتبرع</span>
     <a class="btn btn-wa" href="https://wa.me/2${(w.phone||'').replace(/^0/,'')}">💬 كلم الصيدلية واتساب</a>
     <a class="btn btn-call" style="background:#222;color:#00e676" href="https://www.google.com/maps/search/${encodeURIComponent((w.name||'')+' '+(w.area||'')+' '+(w.gov||''))}">🗺️ شوفها على الخريطة</a>
+    <button class="btn btn-del" onclick="delItem(${w.id})">🗑️ امسح الصيدلية</button>
     </div>`).join('');
 }
 function showList(){
