@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دوايا 💊 - دواك عندنا مجاناً</title>
-  <meta name="description" content="دوايا - موقع تبادل الأدوية مجاناً في مصر. اعرض دوا مش محتاجه، أو اطلب دوا محتاجه، مجاناً 100%">
+<meta name="description" content="دوايا - موقع تبادل الأدوية مجاناً في مصر. اعرض دوا مش محتاجه، أو اطلب دوا محتاجه، مجاناً 100%">
 <meta name="keywords" content="دوايا, أدوية مجاناً, تبادل أدوية, دوا مجاني, مصر">
 <meta property="og:title" content="دوايا - دواك عندنا مجاناً">
 <meta property="og:description" content="اعرض دوا مش محتاجه أو اطلب دوا محتاجه مجاناً في مصر">
@@ -53,6 +53,7 @@ body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:95px}
 .btn-star{background:#ffd600;color:#000}
 .btn-share{background:#fff;color:#000}
 .btn-fav{background:#222;color:#ffd600;border:1px solid #ffd600}
+.btn-done{background:#00c853;color:#fff}
 .add-btn{background:#00e676;color:#000;border:0;padding:17px;width:calc(100% - 24px);margin:10px 12px;border-radius:18px;font-weight:bold;font-size:20px;cursor:pointer;box-shadow:0 5px 20px #00e67655}
 .form{background:#111;padding:14px;border-radius:18px;margin:12px}
 .form input,.form select,.form textarea{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px}
@@ -70,6 +71,7 @@ body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:95px}
 <div class="emerg-bar">🚨 طوارئ: الإسعاف 123 | الصيدلية 199 | الإغاثة 011 - دوا ضروري؟ دوس استغاثة فوق ❤️</div>
 <div class="live" id="liveStatus">🟢 متصل حي - كل الأدوية حقيقية</div>
 <div class="stats"><div><b id="c1">0</b>💊 دوا متوفر</div><div><b id="c2">0</b>🙏 محتاج دوا</div><div><b id="c3">0</b>❤️ اتساعد</div></div>
+<button class="add-btn" style="background:#fff" onclick="shareSite()">📤 شارك دوايا مع صحابك</button>
 <div class="search">
 <input id="q" oninput="showList()" placeholder="🔍 دوّر بالاسم أو الباركود... مثال: بنادول">
 <select id="sort" onchange="showList()"><option value="new">🔥 الأجدد الأول</option><option value="exp">📅 اللي هينتهي الأول</option><option value="fav">❤️ المفضلة الأول</option></select>
@@ -81,7 +83,18 @@ body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:95px}
 <div class="tabs"><button id="t1" class="on" onclick="setTab('have')">💊 دوا متوفر</button><button id="t2" class="off" onclick="setTab('need')">🙏 محتاج دوا</button><button id="t3" class="off" onclick="setTab('fav')">❤️ مفضلتي</button></div>
 <div class="warn">⚠️ متاخدش أي دوا من غير ما تسأل دكتور أو صيدلي 👨‍⚕️ واتأكد من تاريخ الانتهاء 📅 | الجرعة المكتوبة استرشادية بس، اسأل الصيدلي</div>
 <div class="leader"><h3>👑 لوحة الشرف - أبطال الخير</h3><div id="leaders"></div><p style="color:#ccc;font-size:13px">كل ما تساعد حد، تاخد نقطة حسنات ⭐</p></div>
-<div class="pharm">🏥 <b>صيدليات بتتبرع:</b> صيدلية الشفاء - طوخ | صيدلية النور - بنها | صيدلية الحياة - القاهرة<br><a href="https://wa.me/201096469395" style="color:#00e676">عايز صيدليتك تنضم؟ كلمنا 💬</a></div>
+<div class="pharm">
+<h3 style="color:#00e676;margin:4px">🏥 صيدليات بتتبرع</h3>
+<div id="pharmList"><p style="color:#aaa">لسه مفيش صيدليات انضمت، كن أول صيدلية ❤️</p></div>
+<button class="btn btn-call" onclick="document.getElementById('pharmForm').style.display='block'">🏥 سجّل صيدليتك</button>
+<div id="pharmForm" style="display:none;text-align:right">
+<input id="phName" placeholder="اسم الصيدلية" style="width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px">
+<input id="phArea" placeholder="المنطقة - مثال: طوخ" style="width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px">
+<input id="phGov" placeholder="المحافظة - مثال: القليوبية" style="width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px">
+<input id="phPhone" placeholder="رقم الواتساب" style="width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px">
+<button class="btn btn-wa" onclick="addPharmacy()">انضم دلوقتي مجاناً ✅</button>
+</div>
+</div>
 <div class="list" id="list"></div>
 <button class="add-btn" onclick="showAdd()">+ 🎁 اعرض دوا عندك مجاناً</button>
 </div>
@@ -116,6 +129,7 @@ const SUPABASE_KEY = "sb_publishable_lWwkWiQ-NNRbXx1ZVTWzUw_EyYmPI6L";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let items = [];
 let favs = JSON.parse(localStorage.getItem('dawaya_fav')||'[]');
+let helped = parseInt(localStorage.getItem('dawaya_helped')||'0');
 let photoData='';
 let tab='have', gov='الكل';
 async function loadItems(){
@@ -123,7 +137,8 @@ async function loadItems(){
   let {data, error} = await supabaseClient.from('dawaya').select('*').order('created_at',{ascending:false});
   if(error){ document.getElementById('liveStatus').innerText = '🔴 مش متصل - '+error.message; return; }
   items = data || [];
-  document.getElementById('liveStatus').innerText = '🟢 متصل حي - كل الأدوية حقيقية - '+items.length+' دوا';
+  let meds = items.filter(i=>i.type!=='pharmacy');
+  document.getElementById('liveStatus').innerText = '🟢 متصل حي - كل الأدوية حقيقية - '+meds.length+' دوا';
   showList();
 }
 function saveFav(){localStorage.setItem('dawaya_fav',JSON.stringify(favs));}
@@ -131,20 +146,48 @@ function loadPhoto(e){let r=new FileReader();r.onload=()=>photoData=r.result;r.r
 function setTab(t){tab=t;document.getElementById('t1').className=t==='have'?'on':'off';document.getElementById('t2').className=t==='need'?'on':'off';document.getElementById('t3').className=t==='fav'?'on':'off';showList();}
 function setGov(g,btn){gov=g;document.querySelectorAll('#govs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showList();}
 function toggleFav(id){if(favs.includes(id)) favs=favs.filter(x=>x!==id); else favs.push(id); saveFav(); showList();}
-function shareItem(id){let w=items.find(i=>i.id===id);let txt=`💊 دوايا - ${w.name} مجاناً في ${w.gov} - ${w.area} - كلمه: ${w.phone}`;window.open('https://wa.me/?text='+encodeURIComponent(txt));}
+function shareItem(id){let w=items.find(i=>i.id===id);let txt=`💊 دوايا - ${w.name} مجاناً في ${w.gov} - ${w.area} - كلمه: ${w.phone} - https://ae9875686-lab.github.io/dawaya/`;window.open('https://wa.me/?text='+encodeURIComponent(txt));}
+function shareSite(){let txt='💊 دوايا - دواك عندنا مجاناً ❤️ اعرض دوا مش محتاجه أو اطلب دوا محتاجه مجاناً في مصر: https://ae9875686-lab.github.io/dawaya/';if(navigator.share){navigator.share({title:'دوايا',text:txt,url:'https://ae9875686-lab.github.io/dawaya/'});}else{window.open('https://wa.me/?text='+encodeURIComponent(txt));}}
 function reportItem(id){if(confirm('تبلغ عن الدوا ده انه غلط أو منتهي؟')){alert('شكراً ❤️ تم استلام بلاغك، هنراجعه');}}
+async function addPharmacy(){
+  let name=document.getElementById('phName').value.trim();
+  let area=document.getElementById('phArea').value.trim();
+  let govv=document.getElementById('phGov').value.trim();
+  let phone=document.getElementById('phPhone').value.trim();
+  if(!name||!phone){alert('اكتب اسم الصيدلية ورقم الواتساب');return;}
+  let {error}=await supabaseClient.from('dawaya').insert([{type:'pharmacy',name,area,gov:govv,phone,notes:'صيدلية بتتبرع ❤️',helper:name}]);
+  if(error){alert('في مشكلة: '+error.message);return;}
+  document.getElementById('pharmForm').style.display='none';
+  loadItems();alert('🎉 أهلاً بيكم في دوايا ❤️ صيدليتكم بقت ظاهرة لكل الناس');
+}
+function showPharmacies(){
+  let ph=items.filter(i=>i.type==='pharmacy');
+  let box=document.getElementById('pharmList');
+  if(ph.length===0){box.innerHTML='<p style="color:#aaa">لسه مفيش صيدليات انضمت، كن أول صيدلية ❤️</p>';return;}
+  box.innerHTML=ph.map(w=>`<div class="card">
+    <div style="font-size:60px">🏥</div>
+    <h2>${w.name}</h2>
+    <p>📍 ${w.gov||''} - ${w.area||''}</p>
+    <span class="badge">❤️ بتتبرع</span>
+    <a class="btn btn-wa" href="https://wa.me/2${(w.phone||'').replace(/^0/,'')}">💬 كلم الصيدلية واتساب</a>
+    <a class="btn btn-call" style="background:#222;color:#00e676" href="https://www.google.com/maps/search/${encodeURIComponent((w.name||'')+' '+(w.area||'')+' '+(w.gov||''))}">🗺️ شوفها على الخريطة</a>
+    </div>`).join('');
+}
 function showList(){
+  showPharmacies();
+  let today=new Date(); today.setHours(0,0,0,0);
+  let meds=items.filter(i=>i.type!=='pharmacy' && !(i.exp && new Date(i.exp)<today));
   let q=(document.getElementById('q').value||'').toLowerCase();
   let sort=document.getElementById('sort').value;
-  let have=items.filter(i=>i.type==='have');
-  let need=items.filter(i=>i.type==='need');
+  let have=meds.filter(i=>i.type==='have');
+  let need=meds.filter(i=>i.type==='need');
   document.getElementById('c1').innerText=have.length;
   document.getElementById('c2').innerText=need.length;
-  document.getElementById('c3').innerText=Math.floor(items.length*1.5+2);
-  let leaders={}; items.forEach(i=>{if(i.helper) leaders[i.helper]=(leaders[i.helper]||0)+1});
+  document.getElementById('c3').innerText=helped;
+  let leaders={}; meds.forEach(i=>{if(i.helper) leaders[i.helper]=(leaders[i.helper]||0)+1});
   let top=Object.entries(leaders).sort((a,b)=>b[1]-a[1]).slice(0,3);
   document.getElementById('leaders').innerHTML=top.length?top.map((x,i)=>`<p>${i===0?'👑':i===1?'🥈':'🥉'} ${x[0]} - ${x[1]} نقطة حسنات ⭐ ${x[1]>=2?'✅ موثوق':''}</p>`).join(''):'<p>لسه مفيش أبطال، كن أول بطل! ❤️</p>';
-  let f=items.filter(i=> (tab==='fav'?favs.includes(i.id):i.type===tab) && (gov==='الكل'||i.gov===gov) && (!q||i.name.toLowerCase().includes(q)||(i.alt||'').toLowerCase().includes(q)));
+  let f=meds.filter(i=> (tab==='fav'?favs.includes(i.id):i.type===tab) && (gov==='الكل'||i.gov===gov) && (!q||i.name.toLowerCase().includes(q)||(i.alt||'').toLowerCase().includes(q)));
   if(sort==='exp') f.sort((a,b)=>(a.exp||'9999').localeCompare(b.exp||'9999'));
   if(sort==='fav') f.sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0));
   if(sort==='new') f.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
@@ -167,6 +210,7 @@ function showList(){
     <a class="btn btn-wa" href="https://wa.me/2${(w.phone||'').replace(/^0/,'')}">💬 كلمه واتساب</a>
     <a class="btn btn-call" href="tel:${w.phone}">📞 ${w.phone}</a>
     <a class="btn btn-call" style="background:#222;color:#00e676" href="https://www.google.com/maps/search/${encodeURIComponent((w.area||'')+' '+(w.gov||''))}">🗺️ شوفه على الخريطة</a>
+    <button class="btn btn-done" onclick="delivered(${w.id})">✅ تم التسليم</button>
     <button class="btn btn-fav" onclick="toggleFav(${w.id})">${isFav?'💔 شيل من المفضلة':'❤️ حفظ في المفضلة'}</button>
     <button class="btn btn-share" onclick="shareItem(${w.id})">📤 شارك الدوا ده</button>
     <button class="btn btn-star" onclick="rate(${w.id})">⭐ قيّم اللي ساعدك</button>
@@ -174,6 +218,7 @@ function showList(){
     <button class="btn btn-del" onclick="delItem(${w.id})">🗑️ امسح</button>
     </div>`}).join('');
 }
+async function delivered(id){if(!confirm('الدوا اتسلم خلاص؟ هيتشال من القايمة'))return; let {error}=await supabaseClient.from('dawaya').delete().eq('id',id); if(!error){helped++;localStorage.setItem('dawaya_helped',helped);loadItems();alert('🎉 ربنا يجازيك خير ❤️ واحد اتساعد');}}
 async function rate(id){let s=prompt('قيّم من 1 لـ 5 ⭐');if(!s)return;let {error}=await supabaseClient.from('dawaya').update({stars:parseInt(s)||5}).eq('id',id); if(!error){loadItems(); alert('شكراً لتقييمك ❤️');}}
 async function delItem(id){if(!confirm('تمسحه؟'))return; let {error}=await supabaseClient.from('dawaya').delete().eq('id',id); if(!error) loadItems();}
 async function addItem(){
@@ -189,16 +234,4 @@ async function addItem(){
   let notes=document.getElementById('notes').value.trim();
   let emergency=document.getElementById('emergency').checked;
   let delivery=document.getElementById('delivery').checked;
-  if(!name||!phone){alert('اكتب اسم الدوا ورقم الواتساب');return;}
-  let {error}=await supabaseClient.from('dawaya').insert([{type,name,alt,qty,dose,exp,gov:govv,area,phone,notes,emergency,delivery,photo:photoData,stars:0,helper:'أنت'}]);
-  if(error){alert('في مشكلة: '+error.message);return;}
-  showHome();setTab(type);loadItems();alert('🎉 برافو! ساعدت حد ❤️🎁 اتنشر مجاناً وحقيقي لكل الناس');
-}
-function showAdd(){document.getElementById('homePage').style.display='none';document.getElementById('addPage').style.display='block';document.getElementById('navHome').classList.remove('active');document.getElementById('navAdd').classList.add('active');}
-function showHome(){document.getElementById('addPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('navAdd').classList.remove('active');document.getElementById('navHome').classList.add('active');showList();}
-loadItems();
-supabaseClient.channel('dawaya-live').on('postgres_changes',{event:'*',schema:'public',table:'dawaya'},()=>loadItems()).subscribe();
-setInterval(loadItems, 15000);
-</script>
-</body>
-</html>
+  if(!
