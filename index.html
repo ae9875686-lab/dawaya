@@ -234,4 +234,17 @@ async function addItem(){
   let notes=document.getElementById('notes').value.trim();
   let emergency=document.getElementById('emergency').checked;
   let delivery=document.getElementById('delivery').checked;
-  if(!
+  if(!name||!phone){alert('اكتب اسم الدوا ورقم الواتساب');return;}
+  if(exp && new Date(exp)<new Date()){alert('❌ الدوا ده منتهي، مينفعش ننشره');return;}
+  let {error}=await supabaseClient.from('dawaya').insert([{type,name,alt,qty,dose,exp,gov:govv,area,phone,notes,emergency,delivery,photo:photoData,stars:0,helper:'أنت'}]);
+  if(error){alert('في مشكلة: '+error.message);return;}
+  showHome();setTab(type);loadItems();alert('🎉 برافو! ساعدت حد ❤️🎁 اتنشر مجاناً وحقيقي لكل الناس');
+}
+function showAdd(){document.getElementById('homePage').style.display='none';document.getElementById('addPage').style.display='block';document.getElementById('navHome').classList.remove('active');document.getElementById('navAdd').classList.add('active');}
+function showHome(){document.getElementById('addPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('navAdd').classList.remove('active');document.getElementById('navHome').classList.add('active');showList();}
+loadItems();
+supabaseClient.channel('dawaya-live').on('postgres_changes',{event:'*',schema:'public',table:'dawaya'},()=>loadItems()).subscribe();
+setInterval(loadItems, 15000);
+</script>
+</body>
+</html>
