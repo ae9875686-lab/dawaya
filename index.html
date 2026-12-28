@@ -249,5 +249,8 @@ loadItems();
 supabaseClient.channel('dawaya-live').on('postgres_changes',{event:'*',schema:'public',table:'dawaya'},()=>loadItems()).subscribe();
 setInterval(loadItems, 15000);
 </script>
+  <footer style="text-align:center;padding:20px;font-size:14px;">
+دوايا من إنشاء المهندس أحمد إيهاب (Ahmed Ehab)
+  </footer>
 </body>
 </html>
