@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ae9875686-lab.github.io/dawaya/sitemap.xml
